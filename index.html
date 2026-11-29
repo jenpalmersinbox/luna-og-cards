@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Luna OG Cards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#fffaf3;--fg:#2a2320;--card:#fff;--line:#e6d9c8;--red:#c62f3b;--green:#2e7d4f;--soft:#fbe9e7;--soft2:#e6f3ea;--mut:#6d5f55;--rule:#cfe3ef}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1816;--fg:#f4ece3;--card:#272220;--line:#4a3f38;--red:#ef6b76;--green:#6cc08b;--soft:#3a2326;--soft2:#1f3327;--mut:#b9aa9c;--rule:#33414a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1816;--fg:#f4ece3;--card:#272220;--line:#4a3f38;--red:#ef6b76;--green:#6cc08b;--soft:#3a2326;--soft2:#1f3327;--mut:#b9aa9c;--rule:#33414a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:18px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:860px;margin:0 auto}
+h1{font:700 30px/1.1 "Fredoka",system-ui,sans-serif;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+nav button{flex:1 1 140px;font:600 18px "Fredoka",system-ui,sans-serif;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+nav button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.stage{perspective:1400px;margin:0 auto 14px;max-width:560px}
+.fc{position:relative;width:100%;aspect-ratio:3/2;min-height:300px;cursor:pointer;transform-style:preserve-3d;transition:transform .55s;border:0;background:none;padding:0;color:inherit;font:inherit;display:block}
+.fc.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:2px solid var(--line);border-top:14px solid var(--red);background:repeating-linear-gradient(var(--card) 0 41px,var(--rule) 41px 43px);box-shadow:0 8px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 22px;text-align:center;overflow:auto}
+.face.back{transform:rotateY(180deg);border-top-color:var(--green)}
+.face .big{font:700 clamp(44px,13vw,92px)/1.05 "Fredoka",system-ui,sans-serif;margin:0}
+.face .hint{position:absolute;bottom:8px;font-size:13px;color:var(--mut)}
+.face .kw{font:600 clamp(28px,8vw,48px) "Fredoka",system-ui,sans-serif;color:var(--green)}
+.face ul{list-style:none;margin:0;padding:0;text-align:left;width:100%}
+.face li{margin:6px 0;padding:8px 10px;border-radius:10px;background:var(--card);font-size:clamp(15px,3.6vw,18px);line-height:1.3}
+.face li b{color:var(--green)}
+.heartw{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.heartw span{font:700 clamp(34px,10vw,64px)/1 "Fredoka",system-ui,sans-serif;padding:2px 6px;position:relative}
+.heartw .h{color:var(--red);background:var(--soft);border-radius:8px}
+.heartw .h::after{content:"\2665";position:absolute;left:50%;top:-16px;transform:translateX(-50%);font-size:22px}
+.nav{display:flex;gap:8px;justify-content:center;align-items:center;max-width:560px;margin:0 auto 18px;flex-wrap:wrap}
+.nav .btn{font:600 18px inherit;padding:10px 18px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.nav .ct{flex:1;text-align:center;color:var(--mut);font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.chips button{font:600 15px inherit;padding:6px 12px;border-radius:999px;border:2px solid var(--green);background:transparent;color:var(--green);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--green);color:#fff}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
+<main>
+<h1>Luna's Lesson Cards 🎄</h1>
+<p class="sub">Tap a card to flip it. Use the arrows to change cards.</p>
+<nav role="tablist" id="tabs">
+<button role="tab" data-t="concepts">Concept Cards</button>
+<button role="tab" data-t="heart">Heart Words</button>
+<button role="tab" data-t="phonemes">Phonemes</button>
+<button role="tab" data-t="rapid">Rapid Recognition</button>
+</nav>
+<section id="view"></section>
+</main>
+<script>
+const decks={
+concepts:[
+{f:"Prefix",b:[["This is a…","prefix"],["It goes at the…","beginning of the base word"],["It changes the…","meaning of the word"]]},
+{f:"Nasal Blend",b:[["These letter teams are called…","nasal blends"],["The nasal blends we know are…","ng and nk"],["The air is blocked in your mouth, so the sound comes out through your…","nose"],["Do we say the n and the g (or k) one at a time?","No, the sounds are glued together"]]},
+{f:"Suffix",b:[["This is a…","suffix"],["It goes at the…","end of the base word"],["It changes the…","meaning of the word"],["The word it's added to is the…","base word"]]},
+{f:"1-1-1 Rule",b:[["When do we double the final consonant?","When the base word is 1-1-1 and the suffix starts with a vowel"],["Which suffixes start with a vowel?","-ed, -ing, -er, -est"],["Which suffixes start with a consonant?","-ful, -less, -s"],["So do we double before -ful or -less?","No"]]}],
+heart:[
+{w:["a","g","ai","n","s","t"],h:2,t:"Spell it aloud. Heart the ai (it says short e)."},
+{w:["a","g","ai","n"],h:2,t:"Spell it aloud. Heart the ai (it says short e)."},
+{w:["wh","ere"],h:1,t:"Spell it aloud. Heart the ere (it says air)."}],
+phonemes:[],rapid:[]};
+const RR=[["pagan","festival","Puritan","tradition","punishment","evergreen"],["evergreen","punishment","pagan","festival","tradition","Puritan"],["tradition","Puritan","evergreen","pagan","festival","punishment"],["punishment","pagan","festival","evergreen","Puritan","tradition"],["Puritan","evergreen","tradition","punishment","pagan","festival"]];
+const CH={pagan:"pa / gan",Puritan:"Pur / i / tan",evergreen:"ev / er / green",tradition:"tra / di / tion",festival:"fes / ti / val",punishment:"pun / ish / ment"};
+[["a","apple"],["e","edge"],["i","itch"],["o","octopus"],["u","up"],["ang","bang"],["ing","ring"],["ong","long"],["ung","sung"],["ank","bank"],["ink","sink"],["onk","honk"],["unk","junk"],["tch","pitch"],["qu","queen"],["sh","ship"],["-est","tallest"],["-ed","jumped"],["-ing","jumping"],["-ful","cheerful"],["-less","homeless"],["-s","cats"]].forEach(([f,k])=>decks.phonemes.push({f,k}));
+const v=document.getElementById("view"),tabs=document.getElementById("tabs");
+let T="concepts",idx={concepts:0,heart:0,phonemes:0},flip=false;
+function tab(t){if(!decks[t])t="concepts";T=t;flip=false;
+[...tabs.children].forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
+try{history.replaceState(null,"","#"+t)}catch(e){}
+draw()}
+function face(c){
+if(T==="concepts")return['<p class="big">'+c.f+'</p>','<ul>'+c.b.map(([q,a])=>'<li>Say: \u201c'+q+'\u201d<br><b>Student: '+a+'</b></li>').join("")+'</ul>'];
+if(T==="heart")return['<p class="big">'+c.w.join("")+'</p>','<div class="heartw">'+c.w.map((p,k)=>'<span'+(k===c.h?' class="h"':'')+'>'+p+'</span>').join("")+'</div><p>'+c.t+'</p>'];
+return['<p class="big">'+c.f+'</p>','<p class="kw">'+c.k+'</p>']}
+let RM="vocab";
+const PB=["long","catch","helpful","drink","hopping","helpless","subset"],PT={subset:"sub- (prefix)",long:"ng",catch:"tch",helpful:"-ful",drink:"nk",hopping:"1-1-1 doubling",helpless:"-less"};
+const PR=[0,2,5,1,3].map(k=>PB.map((_,c)=>PB[(c+k)%7]));
+let PS=1;const PN1=["germany","massachusetts","pennsylvania","moravians","queen victoria","prince albert","kris kringle","ulysses s. grant"],PN2=["england","america","christmas","saint nicholas","christmas eve"];
+const PG={germany:"JUR-muh-nee",massachusetts:"MASS-uh-CHOO-sits",pennsylvania:"PEN-sul-VAYN-yuh",moravians:"muh-RAY-vee-unz","queen victoria":"KWEEN vik-TOR-ee-uh","prince albert":"PRINS AL-burt","kris kringle":"KRIS KRING-ul","ulysses s. grant":"yoo-LISS-eez ESS GRANT",england:"ING-gluhnd",america:"uh-MAIR-ih-kuh",christmas:"KRIS-mus","saint nicholas":"SAYNT NIK-uh-lus","christmas eve":"KRIS-mus EEV"};
+const CELL='font:600 22px Fredoka,system-ui,sans-serif;white-space:nowrap;width:100%;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--fg);cursor:pointer;padding:0 4px';
+function drawRR(){
+v.innerHTML='<div class="chips" id="rm"></div><p class="sub" id="rt" style="text-align:center"></p><div id="rr" style="max-width:1000px;margin:0 auto;background:repeating-linear-gradient(var(--card) 0 71px,var(--rule) 71px 73px);border:2px solid var(--line);border-top:14px solid var(--red);border-radius:18px;padding:10px;overflow-x:auto"></div><div class="nav" id="rx"></div>';
+const rm=document.getElementById("rm"),rt=document.getElementById("rt"),g=document.getElementById("rr"),rx=document.getElementById("rx");
+[["vocab","Vocabulary"],["pattern","Patterns"],["proper","Proper Nouns"]].forEach(([k,n])=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",k===RM);b.onclick=()=>{RM=k;drawRR()};rm.appendChild(b)});
+const rowH=(inner,n)=>'<div style="display:grid;grid-template-columns:repeat('+(n||6)+',132px);gap:6px;margin:6px 0;justify-content:center;height:60px">'+inner+'</div>';
+const hl=(b,on)=>{b.style.background=on?"#ffe45c":"transparent";b.style.color=on?"#2a2320":""};
+if(RM==="proper"){
+rt.textContent="Which letters need to be capitals? Tap the first letter of each word.";
+const set=PS===1?PN1:PN2,per=4;let h="";
+for(let i=0;i<set.length;i+=per)h+='<div style="display:grid;grid-template-columns:repeat('+per+',230px);gap:6px;margin:6px 0;justify-content:center;height:60px">'+set.slice(i,i+per).map(w=>'<div class="pn" style="'+CELL+';cursor:default">'+w.split(" ").map(t=>'<span style="white-space:pre"><span class="fl" data-c="'+t[0]+'" style="border-bottom:3px dashed var(--red);cursor:pointer">'+t[0]+'</span>'+t.slice(1)+'</span>').join(" ")+'<small class="pg" hidden style="font:500 14px Atkinson Hyperlegible,system-ui,sans-serif;color:var(--green)">'+PG[w]+'</small></div>').join("")+'</div>';
+g.innerHTML=h;
+g.onclick=e=>{const f=e.target.closest(".fl");if(!f)return;const up=f.textContent===f.dataset.c;f.textContent=up?f.dataset.c.toUpperCase():f.dataset.c;f.style.color=up?"var(--green)":"";f.style.borderBottom=up?"0":"3px dashed var(--red)"};
+rx.innerHTML='<button class="btn" id="s1">Pre-taught names</button><button class="btn" id="s2">Names in the story</button><button class="btn" id="sg">Say it: off</button><button class="btn" id="rs">Reset</button>';
+sg.onclick=()=>{const on=sg.textContent.endsWith("off");sg.textContent="Say it: "+(on?"on":"off");g.querySelectorAll(".pg").forEach(x=>x.hidden=!on)};
+s1.onclick=()=>{PS=1;drawRR()};s2.onclick=()=>{PS=2;drawRR()};rs.onclick=drawRR;return}
+if(RM==="pattern"){
+rt.textContent="Read across each row. Tap a word to see its pattern.";
+g.innerHTML=PR.map(r=>rowH(r.map(w=>'<button class="rw" data-w="'+w+'" style="'+CELL+'">'+w+'</button>').join(""),7)).join("");
+g.onclick=e=>{const b=e.target.closest(".rw");if(!b)return;const on=!b.dataset.on;b.dataset.on=on?"1":"";hl(b,on);b.innerHTML=on?b.dataset.w+'<small style="font:500 13px Atkinson Hyperlegible,system-ui,sans-serif">'+PT[b.dataset.w]+'</small>':b.dataset.w};
+rx.innerHTML="";return}
+rt.textContent="Read across each row. Tap a word to highlight it. Tap Chunks to see the syllables.";
+let ch=false;const fill=()=>{g.innerHTML=RR.map(r=>rowH(r.map(w=>'<button class="rw" data-w="'+w+'" style="'+CELL+(ch?';font-size:19px':'')+'">'+(ch?CH[w]:w)+'</button>').join(""))).join("")};
+fill();g.onclick=e=>{const b=e.target.closest(".rw");if(b)hl(b,!b.dataset.on),b.dataset.on=b.dataset.on?"":"1"};
+rx.innerHTML='<button class="btn" id="ck">Chunks: off</button>';ck.onclick=()=>{ch=!ch;ck.textContent="Chunks: "+(ch?"on":"off");fill()}}
+function draw(){if(T==="rapid")return drawRR();const d=decks[T],c=d[idx[T]],[fr,bk]=face(c);
+v.innerHTML='<div class="stage"><button class="fc'+(flip?' flip':'')+'" id="fc" aria-label="Flip card"><div class="face front">'+fr+'<span class="hint">tap to flip</span></div><div class="face back">'+bk+'</div></button></div><div class="nav"><button class="btn" id="pv">\u2190</button><span class="ct">'+(idx[T]+1)+' / '+d.length+'</span><button class="btn" id="nx">\u2192</button></div>';
+document.getElementById("fc").onclick=e=>{flip=!flip;e.currentTarget.classList.toggle("flip",flip)};
+const go=n=>{idx[T]=(idx[T]+n+d.length)%d.length;flip=false;draw()};
+pv.onclick=()=>go(-1);nx.onclick=()=>go(1);
+let x0=null;const fc=document.getElementById("fc");fc.ontouchstart=e=>x0=e.touches[0].clientX;fc.ontouchend=e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60){e.preventDefault();go(dx<0?1:-1)}}}
+tabs.onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.t)};
+addEventListener("hashchange",()=>tab(location.hash.slice(1)));
+tab(location.hash.slice(1));
+</script>
