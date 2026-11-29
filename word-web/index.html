@@ -1,0 +1,184 @@
+<title>Christmas Word Web</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6faf4;--fg:#1f2d24;--muted:#5a6b60;--card:#ffffff;--line:#b9cdbf;--green:#1b6b3a;--red:#b3262b;--gold:#e8b23a;--slot:#eef5ee;--good:#d6f0dc;--bad:#fbdcdc;--sel:#fff3c4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13211a;--fg:#eaf3ec;--muted:#9fb3a5;--card:#1d3026;--line:#3b5646;--green:#6fd195;--red:#ff8a8f;--gold:#f0c05a;--slot:#192a21;--good:#1f4a30;--bad:#51262a;--sel:#4a4220;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13211a;--fg:#eaf3ec;--muted:#9fb3a5;--card:#1d3026;--line:#3b5646;--green:#6fd195;--red:#ff8a8f;--gold:#f0c05a;--slot:#192a21;--good:#1f4a30;--bad:#51262a;--sel:#4a4220;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:Verdana,Geneva,sans-serif;font-size:16px;line-height:1.45;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1100px;margin:0 auto}
+h1{font-size:1.5rem;margin:0 0 4px;color:var(--green)}
+.sub{color:var(--muted);margin:0 0 12px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:bold;font-size:1.1rem;padding:10px 22px;border-radius:999px;border:2px solid var(--green);background:var(--card);color:var(--green);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--green);color:var(--bg)}
+.web{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:210px;gap:34px 40px}
+.web>.cell,.web>.center{position:relative;z-index:1}
+#lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#lines line{stroke:var(--green);stroke-width:4;stroke-linecap:round;stroke-dasharray:2 9;opacity:.8}
+.cell{border:2px dashed var(--line);border-radius:14px;background:var(--slot);padding:8px 10px;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.cell h3{margin:0 0 6px;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.cell .drop{flex:1;display:flex;align-items:center;justify-content:center;border-radius:10px;min-height:0;text-align:center;color:var(--muted);font-size:.85rem}
+.cell.target{border-color:var(--gold);background:var(--sel)}
+.cell.good{border-style:solid;border-color:var(--green);background:var(--good)}
+.cell.bad{border-style:solid;border-color:var(--red);background:var(--bad)}
+.center{grid-column:2;grid-row:2;background:var(--green);color:var(--bg);border-radius:14px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px}
+.center .w{font-size:2rem;font-weight:bold;letter-spacing:.02em}
+.center .t{font-size:1.3rem;opacity:.95;letter-spacing:.04em}
+.sp{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.sp button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:999px;border:2px solid var(--bg);background:transparent;color:var(--bg);cursor:pointer;font-weight:bold}
+.spk{position:absolute;left:5px;top:5px;width:26px;height:26px;padding:0;border-radius:50%;border:2px solid var(--green);background:var(--card);color:var(--fg);font-size:.8rem;line-height:1;cursor:pointer}
+.tree{display:flex;flex-direction:column;align-items:center;font-size:.8rem}
+.tree .root{position:relative;background:var(--green);color:var(--bg);padding:2px 10px;border-radius:999px;font-weight:bold;margin-bottom:10px}
+.tree .root::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:10px;background:var(--green)}
+.tree .kids{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;border-top:2px solid var(--green)}
+.tree .kid{position:relative;padding-top:10px;display:flex;flex-direction:column;align-items:center}
+.tree .kid::before{content:'';position:absolute;top:0;left:50%;width:2px;height:10px;background:var(--green)}
+.tree .pill{border:2px solid var(--green);border-radius:8px;padding:0 8px;background:var(--card)}
+.tree .pill.sub{margin-top:8px;position:relative;border-style:dashed}
+.tree .pill.sub::before{content:'';position:absolute;left:50%;bottom:100%;width:2px;height:8px;background:var(--green)}
+.key{color:var(--muted);font-size:.85rem;margin:10px 0 0}
+.draw{border-style:solid;border-color:var(--gold);background:var(--card)}
+.draw .drop{color:var(--fg);font-size:.95rem;font-weight:bold;flex-direction:column;gap:4px}
+.pos-def{grid-column:1;grid-row:1}.pos-syn{grid-column:2;grid-row:1}.pos-ant{grid-column:3;grid-row:1}
+.pos-parts{grid-column:1;grid-row:2}.pos-fam{grid-column:3;grid-row:2}
+.pos-ctx{grid-column:1;grid-row:3}.pos-hist{grid-column:2;grid-row:3}.pos-draw{grid-column:3;grid-row:3}
+.bank{margin-top:16px;padding:12px;border-radius:14px;background:var(--card);border:2px solid var(--line)}
+.bank h2{margin:0 0 8px;font-size:1rem}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:50px}
+.drop{overflow:auto}
+.tile{background:var(--card);border:2px solid var(--green);border-radius:10px;padding:8px 10px 8px 38px;position:relative;min-height:40px;font-size:.88rem;cursor:grab;touch-action:none;user-select:none;max-width:100%;box-shadow:0 2px 0 var(--line)}
+.tile.sel{background:var(--sel);border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
+.tile.ghost{position:fixed;z-index:50;pointer-events:none;opacity:.9;max-width:280px;transform:rotate(-2deg)}
+.drop .tile{color:var(--fg);cursor:pointer;box-shadow:none;width:100%;text-align:left;font-size:.85rem}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.bar button{font:inherit;padding:10px 18px;border-radius:10px;border:2px solid var(--green);background:var(--green);color:var(--bg);font-weight:bold;cursor:pointer}
+.bar button.alt{background:var(--card);color:var(--green)}
+.msg{font-weight:bold}
+.done{margin-top:14px;padding:14px;border-radius:14px;border:3px solid var(--gold);background:var(--card);font-weight:bold}
+@media (max-width:760px){
+.web{grid-template-columns:minmax(0,1fr)}
+.web>*{grid-column:1!important;grid-row:auto!important}
+.center{order:-1;min-height:120px}
+.web{grid-auto-rows:auto;gap:12px}
+.cell{min-height:130px}
+#lines{display:none}
+}
+</style>
+<main>
+<h1>🎄 Christmas Word Web</h1>
+<p class="sub">Drag each card into the right box around the word. Or tap a card, then tap a box.</p>
+<div class="tabs" role="group" aria-label="Choose a word">
+<button id="tab-pagan" aria-pressed="true">pagan</button>
+<button id="tab-puritan" aria-pressed="false">Puritan</button>
+</div>
+<div class="web" id="web"></div>
+<section class="bank"><h2>Cards to place</h2><div class="tiles" id="bank"></div></section>
+<p class="key">Word parts key: ā = long vowel (macron), ĭ = short vowel (breve), ə = schwa (the lazy “uh” sound)</p>
+<div class="bar">
+<button id="check">Check my web</button>
+<button id="reset" class="alt">Start over</button>
+<span class="msg" id="msg" role="status"></span>
+</div>
+<div class="done" id="done" hidden>✏️ Great web! Now draw your picture of the word on paper. What will you show so you remember what it means?</div>
+</main>
+<script>
+var SLOTS=[
+{k:'def',label:'Kid-friendly definition',cls:'pos-def'},
+{k:'syn',label:'Synonym',cls:'pos-syn'},
+{k:'ant',label:'Antonym',cls:'pos-ant'},
+{k:'parts',label:'Word parts',cls:'pos-parts'},
+{k:'fam',label:'Word family',cls:'pos-fam'},
+{k:'ctx',label:'Context clue sentence',cls:'pos-ctx'},
+{k:'hist',label:'Where the word comes from',cls:'pos-hist'}
+];
+var WORDS={
+pagan:{word:'pagan',tag:'p\u0101 | g\u0259n',say:['pay','gun'],full:'pagan',tiles:{
+def:'A person who followed an old nature religion that honored many gods, before Christianity spread.',
+syn:'nature worshipper',
+ant:'Christian',
+parts:'p\u0101 | g\u0259n (2 syllables)',
+fam:{root:'pagus (village)',kids:[{t:'pagan',sub:'paganism'},{t:'peasant'}],say:'pagus. pagan. paganism. peasant.'},
+ctx:'“Long before Christmas, a pagan family lit candles in the dark winter to honor the sun. They followed old nature beliefs and hoped the light would return.”',
+hist:'Latin paganus meant “villager.” Villagers kept their old beliefs the longest, so the word came to mean a person who follows the old religion.'}},
+puritan:{word:'Puritan',tag:'Pur | \u012D | t\u0259n',say:['pure','ih','tun'],full:'Puritan',tiles:{
+def:'A member of a strict Protestant group in England and early America. They wanted a plain, “pure” church and believed Christmas was not in the Bible.',
+syn:'strict believer',
+ant:'free spirit',
+parts:'Pur | \u012D | t\u0259n (3 syllables)',
+fam:{root:'pure',kids:[{t:'purify'},{t:'purity'},{t:'impure'},{t:'Puritan'}],say:'pure. purify. purity. impure. Puritan.'},
+ctx:'“The Puritans worked hard and followed strict rules. They wanted their church to be simple and pure, so they did not celebrate Christmas.”',
+hist:'From Latin puritas, “purity,” plus -an, “a person who belongs to a group.” English Protestants who wanted to “purify” their church were given this name in the 1500s.'}}
+};
+var cur='pagan',placed={},selected=null,drag=null;
+var webEl=document.getElementById('web'),bankEl=document.getElementById('bank'),msg=document.getElementById('msg'),doneEl=document.getElementById('done');
+function speak(list,rate){if(!('speechSynthesis' in window)){msg.textContent='This device cannot play sound here.';return}speechSynthesis.cancel();list.forEach(function(t){var u=new SpeechSynthesisUtterance(t);u.rate=rate;u.lang='en-US';speechSynthesis.speak(u)})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function sayText(k){var v=WORDS[cur].tiles[k];if(k==='parts')return WORDS[cur].say.join(', ')+'. '+WORDS[cur].full;if(typeof v==='object')return v.say;return v.replace(/\|/g,' ')}
+function mkTile(k){var d=document.createElement('div');d.className='tile';d.dataset.k=k;d.setAttribute('role','button');d.tabIndex=0;
+var b=document.createElement('button');b.type='button';b.className='spk';b.textContent='\uD83D\uDD0A';b.setAttribute('aria-label','Hear this card');
+b.addEventListener('pointerdown',function(e){e.stopPropagation()});
+b.addEventListener('click',function(e){e.stopPropagation();speak([sayText(k)],.8)});
+var v=WORDS[cur].tiles[k],body=document.createElement('div');
+if(typeof v==='object'){body.className='tree';var r=document.createElement('div');r.className='root';r.textContent=v.root;body.appendChild(r);var ks=document.createElement('div');ks.className='kids';
+v.kids.forEach(function(c){var kd=document.createElement('div');kd.className='kid';var pl=document.createElement('span');pl.className='pill';pl.textContent=c.t;kd.appendChild(pl);if(c.sub){var sb=document.createElement('span');sb.className='pill sub';sb.textContent=c.sub;kd.appendChild(sb)}ks.appendChild(kd)});body.appendChild(ks)}
+else{body.textContent=v}
+d.appendChild(b);d.appendChild(body);
+d.addEventListener('pointerdown',function(e){startDrag(e,d)});
+d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(d)}});
+return d}
+function pick(d){if(selected)selected.classList.remove('sel');if(selected===d){selected=null;mark();return}selected=d;d.classList.add('sel');mark()}
+function mark(){document.querySelectorAll('.cell[data-slot]').forEach(function(c){c.classList.toggle('target',!!selected)})}
+function build(){
+webEl.innerHTML='<svg id="lines"></svg>';bankEl.innerHTML='';placed={};selected=null;msg.textContent='';doneEl.hidden=true;
+var c=document.createElement('div');c.className='center';c.innerHTML='<div class="w"></div><div class="t"></div><div class="sp"><button type="button" id="sayw">\uD83D\uDD0A Hear it</button><button type="button" id="sayp">\uD83D\uDC22 Slowly, by parts</button></div>';
+c.querySelector('.w').textContent=WORDS[cur].word;c.querySelector('.t').textContent=WORDS[cur].tag;webEl.appendChild(c);
+c.querySelector('#sayw').onclick=function(){speak([WORDS[cur].full],.8)};
+c.querySelector('#sayp').onclick=function(){speak(WORDS[cur].say.concat([WORDS[cur].full]),.6)};
+SLOTS.forEach(function(s){var cell=document.createElement('div');cell.className='cell '+s.cls;cell.dataset.slot=s.k;
+cell.innerHTML='<h3></h3><div class="drop">drop here</div>';cell.firstChild.textContent=s.label;
+cell.addEventListener('click',function(e){if(selected&&!e.target.closest('.drop .tile'))place(selected,s.k)});
+webEl.appendChild(cell)});
+var dr=document.createElement('div');dr.className='cell draw pos-draw';
+dr.innerHTML='<h3>Drawing</h3><div class="drop"><span style="font-size:1.8rem">✏️</span><span>Draw it on paper after your web is built!</span></div>';webEl.appendChild(dr);
+shuffle(SLOTS.map(function(s){return s.k})).forEach(function(k){bankEl.appendChild(mkTile(k))});drawLines()}
+function drawLines(){var svg=document.getElementById('lines');if(!svg)return;svg.innerHTML='';var c=webEl.querySelector('.center');if(!c||getComputedStyle(svg).display==='none')return;var w=webEl.getBoundingClientRect();var cb=c.getBoundingClientRect();var cx=cb.left-w.left+cb.width/2,cy=cb.top-w.top+cb.height/2;
+webEl.querySelectorAll('.cell').forEach(function(el){var b=el.getBoundingClientRect();var l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',cx);l.setAttribute('y1',cy);l.setAttribute('x2',b.left-w.left+b.width/2);l.setAttribute('y2',b.top-w.top+b.height/2);svg.appendChild(l)})}
+addEventListener('resize',drawLines);
+function cellOf(k){return webEl.querySelector('.cell[data-slot="'+k+'"]')}
+function place(t,slot){
+var cell=cellOf(slot),drop=cell.querySelector('.drop');
+var old=drop.querySelector('.tile');if(old){bankEl.appendChild(old)}
+if(selected===t){t.classList.remove('sel');selected=null}
+drop.textContent='';drop.appendChild(t);placed[slot]=t.dataset.k;cell.classList.remove('good','bad');mark();msg.textContent='';doneEl.hidden=true}
+function toBank(t){var p=t.closest('.cell[data-slot]');if(p){var s=p.dataset.slot;delete placed[s];p.classList.remove('good','bad');p.querySelector('.drop').textContent='drop here'}bankEl.appendChild(t)}
+function startDrag(e,t){
+if(e.button>0)return;
+var sx=e.clientX,sy=e.clientY,moved=false,ghost=null;
+function mv(ev){
+if(!moved&&Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)>8){moved=true;ghost=t.cloneNode(true);ghost.className='tile ghost';ghost.style.width=Math.min(t.offsetWidth,280)+'px';document.body.appendChild(ghost);t.style.opacity=.35;document.querySelectorAll('.cell[data-slot]').forEach(function(c){c.classList.add('target')})}
+if(moved){ghost.style.left=(ev.clientX-20)+'px';ghost.style.top=(ev.clientY-20)+'px'}}
+function up(ev){
+document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+t.style.opacity='';
+if(!moved){pick(t);return}
+ghost.remove();
+var el=document.elementFromPoint(ev.clientX,ev.clientY),cell=el&&el.closest('.cell[data-slot]');
+if(cell){place(t,cell.dataset.slot)}else if(el&&el.closest('.bank')){toBank(t)}
+if(!selected)mark()}
+document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)}
+bankEl.addEventListener('click',function(e){if(selected&&selected.closest('.cell[data-slot]')&&e.target===bankEl){var t=selected;t.classList.remove('sel');selected=null;toBank(t);mark()}});
+webEl.addEventListener('click',function(e){var t=e.target.closest('.drop .tile');if(t&&!selected){pick(t)}});
+document.getElementById('check').onclick=function(){
+var right=0,filled=0;
+SLOTS.forEach(function(s){var cell=cellOf(s.k);cell.classList.remove('good','bad');
+if(placed[s.k]){filled++;if(placed[s.k]===s.k){right++;cell.classList.add('good')}else{cell.classList.add('bad')}}});
+if(right===SLOTS.length){msg.textContent='✅ All '+right+' boxes are right!';doneEl.hidden=false}
+else if(filled<SLOTS.length){msg.textContent=right+' right so far. Place every card, then check again.'}
+else{msg.textContent=right+' of '+SLOTS.length+' right. Red boxes need a new card. Try again!'}};
+document.getElementById('reset').onclick=build;
+function pickWord(w){cur=w;document.getElementById('tab-pagan').setAttribute('aria-pressed',w==='pagan');document.getElementById('tab-puritan').setAttribute('aria-pressed',w==='puritan');build()}
+document.getElementById('tab-pagan').onclick=function(){pickWord('pagan')};
+document.getElementById('tab-puritan').onclick=function(){pickWord('puritan')};
+build();
+</script>
