@@ -83,7 +83,7 @@ function drawRR(){
 v.innerHTML='<div class="chips" id="rm"></div><p class="sub" id="rt" style="text-align:center"></p><div id="rr" style="max-width:1000px;margin:0 auto;background:repeating-linear-gradient(var(--card) 0 71px,var(--rule) 71px 73px);border:2px solid var(--line);border-top:14px solid var(--red);border-radius:18px;padding:10px;overflow-x:auto"></div><div class="nav" id="rx"></div>';
 const rm=document.getElementById("rm"),rt=document.getElementById("rt"),g=document.getElementById("rr"),rx=document.getElementById("rx");
 [["vocab","Vocabulary"],["pattern","Patterns"],["proper","Proper Nouns"]].forEach(([k,n])=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",k===RM);b.onclick=()=>{RM=k;drawRR()};rm.appendChild(b)});
-const rowH=(inner,n)=>'<div style="display:grid;grid-template-columns:repeat('+(n||6)+',132px);gap:6px;margin:6px 0;justify-content:center;height:60px">'+inner+'</div>';
+const rowH=(inner,n)=>'<div style="display:grid;grid-template-columns:repeat('+(n||6)+',minmax(0,132px));gap:6px;margin:6px 0;justify-content:center;height:60px">'+inner+'</div>';
 const hl=(b,on)=>{b.style.background=on?"#ffe45c":"transparent";b.style.color=on?"#2a2320":""};
 if(RM==="proper"){
 rt.textContent="Which letters need to be capitals? Tap the first letter of each word.";
