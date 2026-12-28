@@ -54,15 +54,18 @@ concepts:[
 {f:"Prefix",b:[["This is a…","prefix"],["It goes at the…","beginning of the base word"],["It changes the…","meaning of the word"]]},
 {f:"Nasal Blend",b:[["These letter teams are called…","nasal blends"],["The nasal blends we know are…","ng and nk"],["The air is blocked in your mouth, so the sound comes out through your…","nose"],["Do we say the n and the g (or k) one at a time?","No, the sounds are glued together"]]},
 {f:"Suffix",b:[["This is a…","suffix"],["It goes at the…","end of the base word"],["It changes the…","meaning of the word"],["The word it's added to is the…","base word"]]},
-{f:"1-1-1 Rule",b:[["When do we double the final consonant?","When the base word is 1-1-1 and the suffix starts with a vowel"],["Which suffixes start with a vowel?","-ed, -ing, -er, -est"],["Which suffixes start with a consonant?","-ful, -less, -s"],["So do we double before -ful or -less?","No"]]}],
+{f:"1-1-1 Rule",b:[["When do we double the final consonant?","When the base word is 1-1-1 and the suffix starts with a vowel"],["Which suffixes start with a vowel?","-ed, -ing, -er, -est"],["Which suffixes start with a consonant?","-ful, -less, -s"],["So do we double before -ful or -less?","No"]]},
+{f:"Vowel Team",b:[["This is a…","vowel team: two vowels working together to say one sound"],["Does the first vowel or the second vowel do the talking?","Often the first vowel says its name"],["Try it: ea in meat says…","long e"]]}],
 heart:[
 {w:["a","g","ai","n","s","t"],h:2,t:"Spell it aloud. Heart the ai (it says short e)."},
 {w:["a","g","ai","n"],h:2,t:"Spell it aloud. Heart the ai (it says short e)."},
-{w:["wh","ere"],h:1,t:"Spell it aloud. Heart the ere (it says air)."}],
+{w:["wh","ere"],h:1,t:"Spell it aloud. Heart the ere (it says air)."},
+{w:["s","ay","s"],h:1,t:"Spell it aloud. Heart the ay (it says short e)."},
+{w:["wh","i","ch"],h:0,t:"Spell it aloud. Heart the wh (it says w)."}],
 phonemes:[],rapid:[]};
 const RR=[["pagan","festival","Puritan","tradition","punishment","evergreen"],["evergreen","punishment","pagan","festival","tradition","Puritan"],["tradition","Puritan","evergreen","pagan","festival","punishment"],["punishment","pagan","festival","evergreen","Puritan","tradition"],["Puritan","evergreen","tradition","punishment","pagan","festival"]];
 const CH={pagan:"pa / gan",Puritan:"Pur / i / tan",evergreen:"ev / er / green",tradition:"tra / di / tion",festival:"fes / ti / val",punishment:"pun / ish / ment"};
-[["a","apple"],["e","edge"],["i","itch"],["o","octopus"],["u","up"],["ang","bang"],["ing","ring"],["ong","long"],["ung","sung"],["ank","bank"],["ink","sink"],["onk","honk"],["unk","junk"],["tch","pitch"],["qu","queen"],["sh","ship"],["-est","tallest"],["-ed","jumped"],["-ing","jumping"],["-ful","cheerful"],["-less","homeless"],["-s","cats"]].forEach(([f,k])=>decks.phonemes.push({f,k}));
+[["a","apple"],["e","edge"],["i","itch"],["o","octopus"],["u","up"],["ang","bang"],["ing","ring"],["ong","long"],["ung","sung"],["ank","bank"],["ink","sink"],["onk","honk"],["unk","junk"],["tch","pitch"],["qu","queen"],["sh","ship"],["-est","tallest"],["-ed","jumped"],["-ing","jumping"],["-ful","cheerful"],["-less","homeless"],["-s","cats"],["ea","meat"]].forEach(([f,k])=>decks.phonemes.push({f,k}));
 const v=document.getElementById("view"),tabs=document.getElementById("tabs");
 let T="concepts",idx={concepts:0,heart:0,phonemes:0},flip=false;
 function tab(t){if(!decks[t])t="concepts";T=t;flip=false;
