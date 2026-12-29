@@ -44,7 +44,6 @@ nav button[aria-selected=true]{background:var(--red);border-color:var(--red);col
 <button role="tab" data-t="concepts">Concept Cards</button>
 <button role="tab" data-t="heart">Heart Words</button>
 <button role="tab" data-t="phonemes">Phonemes</button>
-<button role="tab" data-t="rapid">Rapid Recognition</button>
 </nav>
 <section id="view"></section>
 </main>
@@ -59,7 +58,7 @@ heart:[
 {w:["s","ay","s"],h:1,t:"Spell it aloud. Heart the ay (it says short e)."},
 {w:["wh","ere"],h:1,t:"Spell it aloud. Heart the ere (it says air)."},
 {w:["wh","i","ch"],h:0,t:"Spell it aloud. Heart the wh (it says w)."}],
-phonemes:[],rapid:[]};
+phonemes:[]};
 const RR=[["pagan","festival","Puritan","tradition","punishment","evergreen"],["evergreen","punishment","pagan","festival","tradition","Puritan"],["tradition","Puritan","evergreen","pagan","festival","punishment"],["punishment","pagan","festival","evergreen","Puritan","tradition"],["Puritan","evergreen","tradition","punishment","pagan","festival"]];
 const CH={pagan:"pa / gan",Puritan:"Pur / i / tan",evergreen:"ev / er / green",tradition:"tra / di / tion",festival:"fes / ti / val",punishment:"pun / ish / ment"};
 [["a","apple"],["e","edge"],["i","itch"],["o","octopus"],["u","up"],["ang","bang"],["ing","ring"],["ong","long"],["ung","sung"],["ank","bank"],["ink","sink"],["onk","honk"],["unk","junk"],["tch","pitch"],["-est","tallest"],["-ed","jumped"],["-ing","jumping"],["ea","meat"],["sub-","subset"]].forEach(([f,k])=>decks.phonemes.push({f,k}));
@@ -103,7 +102,7 @@ rt.textContent="Read across each row. Tap a word to highlight it. Tap Chunks to 
 let ch=false;const fill=()=>{g.innerHTML=RR.map(r=>rowH(r.map(w=>'<button class="rw" data-w="'+w+'" style="'+CELL+(ch?';font-size:19px':'')+'">'+(ch?CH[w]:w)+'</button>').join(""))).join("")};
 fill();g.onclick=e=>{const b=e.target.closest(".rw");if(b)hl(b,!b.dataset.on),b.dataset.on=b.dataset.on?"":"1"};
 rx.innerHTML='<button class="btn" id="ck">Chunks: off</button>';ck.onclick=()=>{ch=!ch;ck.textContent="Chunks: "+(ch?"on":"off");fill()}}
-function draw(){if(T==="rapid")return drawRR();const d=decks[T],c=d[idx[T]],[fr,bk]=face(c);
+function draw(){const d=decks[T],c=d[idx[T]],[fr,bk]=face(c);
 v.innerHTML='<div class="stage"><button class="fc'+(flip?' flip':'')+'" id="fc" aria-label="Flip card"><div class="face front">'+fr+'<span class="hint">tap to flip</span></div><div class="face back">'+bk+'</div></button></div><div class="nav"><button class="btn" id="pv">\u2190</button><span class="ct">'+(idx[T]+1)+' / '+d.length+'</span><button class="btn" id="nx">\u2192</button></div>';
 document.getElementById("fc").onclick=e=>{flip=!flip;e.currentTarget.classList.toggle("flip",flip)};
 const go=n=>{idx[T]=(idx[T]+n+d.length)%d.length;flip=false;draw()};
